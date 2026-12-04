@@ -62,9 +62,17 @@ Integration by hand (output needed to normalise function when plotting)
 ###################
 */ 
 double FiniteFunction::integrate(int Ndiv){ //private
-  //ToDo write an integrator
-  return -99;  
+  double dx = (m_RMax - m_RMin) / Ndiv;
+  double sum = 0.0;
+  
+  for (int i=0; i<Ndiv; i++){
+    double x = m_RMin + (i + 0.5) * dx;
+    double slice = this->callFunction(x) * dx;
+    sum += slice;
+  }
+  return sum;  
 }
+
 double FiniteFunction::integral(int Ndiv) { //public
   if (Ndiv <= 0){
     std::cout << "Invalid number of divisions for integral, setting Ndiv to 1000" <<std::endl;

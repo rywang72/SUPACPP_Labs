@@ -10,8 +10,8 @@ ${TARGET}:${OBJECTS} #Make target from objects
 	${CC} ${FLAGS} ${OBJECTS} ${LIBS} -o ${TARGET}
 	@make clean
 
-TestFiniteFunctions.o : TestFiniteFunctions.cxx FiniteFunctions.h
-	${CC} ${FLAGS} ${LIBS} -c TestFiniteFunctions.cxx
+TestFiniteFunctions.o : TestFiniteFunctions.cpp FiniteFunctions.h
+	${CC} ${FLAGS} ${LIBS} -c TestFiniteFunctions.cpp
 
 FiniteFunctions.o : FiniteFunctions.cxx FiniteFunctions.h
 	${CC} ${FLAGS} ${LIBS} -c FiniteFunctions.cxx
