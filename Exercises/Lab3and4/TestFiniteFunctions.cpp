@@ -2,6 +2,7 @@
 #include <fstream>
 #include <vector>
 #include "FiniteFunctions.h"
+#include "CustomFunctions.h"
 
 
 // define
@@ -28,15 +29,15 @@ int main(){
     }
     data_file.close();
 
+    // call function
+    CauchyLorentz func(-10.0, 10.0, "CauchyTest", 1.5, -2.0);
 
-    // test the function
-    FiniteFunction func(-10.0, 10.0, "testplot");
+    std::cout << func.callFunction(0.0) << std::endl;
+    std::cout << func.integral(10000) << std::endl;
 
-    func.integral(10000);
     func.printInfo();
-
-    func.plotData(data, 40);
     func.plotFunction();
+    func.plotData(data, 50);
 
     return 0;
 }
