@@ -10,6 +10,8 @@ std::vector<double> data;
 std::string line;
 std::string inputfile = "Outputs/data/MysteryData11261.txt";
 std::ifstream data_file(inputfile);
+double low_x = -10.0;
+double high_x = 10.0;
 
 
 // read input
@@ -30,14 +32,18 @@ int main(){
     data_file.close();
 
     // call function
-    CauchyLorentz func(-10.0, 10.0, "CauchyTest", 1.5, -2.0);
+    CauchyLorentz func(low_x, high_x, "CauchyTest", 1.5, -2.0);
 
     std::cout << func.callFunction(0.0) << std::endl;
     std::cout << func.integral(10000) << std::endl;
 
     func.printInfo();
     func.plotFunction();
-    func.plotData(data, 50);
+    func.plotData(data, 50, true);
+
+    // sampling with metropolis algorithm
+    std::vector<double> samples = func.sampling(10000, 1.0);
+    func.plotData(samples, 50, false);
 
     return 0;
 }

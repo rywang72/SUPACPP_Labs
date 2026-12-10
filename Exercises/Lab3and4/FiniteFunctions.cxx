@@ -3,6 +3,8 @@
 #include <vector>
 #include "FiniteFunctions.h"
 #include <filesystem> //To check extensions in a nice way
+// #include scopeTimers.h
+#include <random>
 
 #include "gnuplot-iostream.h" //Needed to produce plots (not part of the course) 
 
@@ -245,4 +247,44 @@ void FiniteFunction::generatePlot(Gnuplot &gp){
     gp << "plot '-' with points ps 2 lc rgb 'blue' title 'sampled data'\n";
     gp.send1d(m_samples);
   }
+}
+
+
+
+/*
+###################
+//Sampling
+###################
+*/
+// The function is added to the FiniteFunctions class so it works for all distributions
+
+std::vector<double> FiniteFunction::sampling(int N, double sigma) {
+  std::vector<double> samples;
+
+  std::random_device rd;  //non-deterministic generator used to set seeds
+  std::mt19937 mtEngine{rd()};
+
+  // generate the distributions  
+  std::uniform_real_distribution uniformPDF{m_RMin, m_RMax};  // for x
+  std::normal_distribution<double> normalPDF{0.0, sigma};  // for y, independent of rand_x vaule
+  std::uniform_real_distribution testPDF{0.0, 1.0};  // for T
+
+  // generate the first x
+  double rand_x = uniformPDF(mtEngine);
+
+  for (int i=0; i<N; i++) {
+    double rand_y = normalPDF(mtEngine) + rand_x;  // shift the value of y so that it centred around rand_x
+
+    double fx = this->callFunction(rand_x);
+    double fy = this->callFunction(rand_y);
+    double A = std::min(fy/fx, 1.0);
+
+    double T = testPDF(mtEngine);
+    if (T<A) {
+      rand_x = rand_y;  // accept y
+    }
+    samples.push_back(rand_x);  // append the x values
+  }
+  
+  return samples;
 }
