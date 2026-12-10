@@ -42,7 +42,7 @@ int main(){
     func.plotData(data, 50, true);
 
     // sampling with metropolis algorithm
-    std::vector<double> samples = func.sampling(10000, 1.0);
+    std::vector<double> samples = func.sampling(10000, 1.7);
     func.plotData(samples, 50, false);
 
     return 0;
